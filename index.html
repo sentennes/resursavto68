@@ -1,0 +1,1811 @@
+```html
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ООО «РЕСУРСАВТО68» — Авто. Запчасти. Подбор.</title>
+    <meta name="description" content="Поставка запчастей для строительной и сельскохозяйственной техники по всей РФ. Подбор, продажа и выкуп автомобилей в Тамбове. ООО «РЕСУРСАВТО68».">
+
+    <!-- Шрифты Google Fonts: Manrope + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Конфигурация Tailwind строго по палитре логотипа РесурсАвто68 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            950: '#071526',
+                            900: '#0A1E36',
+                            800: '#0F2947',
+                            700: '#18395E',
+                        },
+                        brand: {
+                            orange: '#F2541B',
+                            orangeHover: '#D9430D',
+                        },
+                        surface: {
+                            bg: '#F5F7FA',
+                            border: '#DDE3EC',
+                        },
+                        ink: {
+                            primary: '#0D1B2A',
+                            secondary: '#4A5A6D',
+                            muted: '#7B8A9C',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Manrope', 'sans-serif'],
+                        display: ['Manrope', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    letterSpacing: {
+                        tightDisplay: '-0.03em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Базовые настройки */
+        body {
+            font-family: 'Manrope', sans-serif;
+            background-color: #F5F7FA;
+            color: #0D1B2A;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Инженерная чертёжная сетка в Hero */
+        .bg-blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+
+        /* Плавное появление при скролле (Scroll Reveal) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* Пульсирующая точка статуса */
+        @keyframes statusPulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.3); }
+        }
+        .status-dot {
+            animation: statusPulse 2.2s ease-in-out infinite;
+        }
+
+        /* Блик на основных кнопках при наведении */
+        .btn-sheen {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-sheen::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: skewX(-22deg);
+            transition: left 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        .btn-sheen:hover::after {
+            left: 140%;
+        }
+
+        /* Бесконечная бегущая строка брендов */
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 32s linear infinite;
+        }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Карточка направления с выезжающей оранжевой линией */
+        .service-card {
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            height: 3px;
+            background-color: #F2541B;
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            border-top-left-radius: 6px;
+            border-top-right-radius: 6px;
+        }
+        .service-card:hover {
+            transform: translateY(-3px);
+            border-color: #B8C5D6;
+            box-shadow: 0 14px 30px -14px rgba(10, 30, 54, 0.14);
+        }
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+        .service-card:hover .card-arrow {
+            transform: translate(3px, -3px);
+            color: #F2541B;
+        }
+        .card-arrow {
+            transition: transform 0.25s ease, color 0.25s ease;
+        }
+
+        /* Подсветка скопированной строки реквизитов */
+        .row-copied {
+            background-color: rgba(242, 84, 27, 0.08) !important;
+        }
+
+        /* ========================================================= */
+        /* АНИМАЦИЯ ВЫЕЗЖАЮЩЕГО АВТОМОБИЛЯ В HERO                    */
+        /* ========================================================= */
+        .car-stage {
+            perspective: 1000px;
+        }
+
+        .car-parallax-layer {
+            transition: transform 0.22s ease-out;
+            will-change: transform;
+        }
+
+        /* Движение дорожной сетки под авто */
+        @keyframes roadDrift {
+            0% { stroke-dashoffset: 0; }
+            100% { stroke-dashoffset: -48; }
+        }
+        .road-dash-anim {
+            animation: roadDrift 2.4s linear infinite;
+        }
+
+        /* Выезд автомобиля справа налево (или слева направо — авто смотрит вправо, выезжает слева) */
+        @keyframes carDriveIn {
+            0% {
+                transform: translateX(-115%);
+                opacity: 0;
+            }
+            12% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(0%);
+                opacity: 1;
+            }
+        }
+
+        /* Кивок подвески при торможении и выравнивание */
+        @keyframes carBrakePitch {
+            0%, 68% {
+                transform: rotate(0deg) translateY(0px);
+            }
+            82% {
+                transform: rotate(1.6deg) translateY(2px);
+            }
+            91% {
+                transform: rotate(-0.45deg) translateY(-1px);
+            }
+            100% {
+                transform: rotate(0deg) translateY(0px);
+            }
+        }
+
+        /* Синхронное вращение колёс при выезде */
+        @keyframes wheelSpinIn {
+            0% {
+                transform: rotate(-720deg);
+            }
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        /* Линии скорости за машиной при выезде */
+        @keyframes speedLinesFly {
+            0% {
+                opacity: 0;
+                transform: translateX(-40px) scaleX(0.4);
+            }
+            30% {
+                opacity: 0.9;
+                transform: translateX(10px) scaleX(1);
+            }
+            78% {
+                opacity: 0.6;
+                transform: translateX(55px) scaleX(0.8);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(90px) scaleX(0.2);
+            }
+        }
+
+        /* Включение и мягкое мерцание LED-фар после остановки */
+        @keyframes headlightIgnite {
+            0%, 75% { opacity: 0; }
+            84% { opacity: 1; }
+            88% { opacity: 0.55; }
+            94% { opacity: 1; }
+            100% { opacity: 0.9; }
+        }
+
+        @keyframes headlightIdleGlow {
+            0%, 100% { opacity: 0.85; }
+            50% { opacity: 1; }
+        }
+
+        /* Мягкая пульсация оранжевого габарита / стоп-сигнала */
+        @keyframes tailPulse {
+            0%, 100% { opacity: 0.7; }
+            50% { opacity: 1; }
+        }
+
+        /* Блик по кузову */
+        @keyframes bodySheen {
+            0%, 15% { transform: translateX(-260px); opacity: 0; }
+            30% { opacity: 0.35; }
+            55% { transform: translateX(620px); opacity: 0; }
+            100% { transform: translateX(620px); opacity: 0; }
+        }
+
+        /* Вспышка дальнего света при клике на авто */
+        @keyframes highBeamFlash {
+            0% { opacity: 0.9; }
+            20% { opacity: 1; filter: brightness(1.8); }
+            40% { opacity: 0.4; }
+            65% { opacity: 1; filter: brightness(2); }
+            100% { opacity: 0.9; filter: brightness(1); }
+        }
+
+        .car-animate .car-mover {
+            animation: carDriveIn 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .car-animate .car-body-pitch {
+            transform-origin: 350px 185px;
+            animation: carBrakePitch 1.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .car-animate .wheel-rear-spin {
+            transform-origin: 174px 194px;
+            animation: wheelSpinIn 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .car-animate .wheel-front-spin {
+            transform-origin: 486px 194px;
+            animation: wheelSpinIn 1.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .car-animate .speed-lines {
+            animation: speedLinesFly 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .car-animate .headlight-beam {
+            opacity: 0;
+            animation:
+                headlightIgnite 1.9s ease forwards,
+                headlightIdleGlow 3.2s ease-in-out 1.9s infinite;
+        }
+        .car-animate .taillight-glow {
+            animation: tailPulse 2.6s ease-in-out infinite;
+        }
+        .car-animate .car-sheen-bar {
+            animation: bodySheen 5.5s ease-in-out 2.2s infinite;
+        }
+        .headlight-flash {
+            animation: highBeamFlash 0.55s ease-in-out !important;
+        }
+
+        /* Toast уведомления */
+        .toast-item {
+            animation: toastIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(14px) scale(0.96); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Мобильное меню */
+        #mobile-menu {
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+        }
+    </style>
+</head>
+<body class="selection:bg-brand-orange selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- 1. УМНАЯ ФИКСИРОВАННАЯ ШАПКА + ПРОГРЕСС СКРОЛЛА                       -->
+    <!-- ===================================================================== -->
+    <header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-navy-900/80 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+        <!-- Верхняя полоса прогресса скролла (3px, #F2541B) -->
+        <div class="w-full h-[3px] bg-white/5 overflow-hidden">
+            <div id="scroll-progress" class="h-full bg-brand-orange w-0"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div id="header-inner" class="flex items-center justify-between h-20 transition-all duration-300">
+                <!-- Логотип (векторный щит с силуэтом авто, заменяется на SITE_CONFIG.logoUrl) -->
+                <a href="#top" class="flex items-center gap-3 group focus:outline-none" aria-label="ООО РЕСУРСАВТО68 — На главную">
+                    <div class="js-logo-container flex items-center gap-3">
+                        <div class="w-10 h-10 flex items-center justify-center shrink-0">
+                            <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-10 h-10">
+                                <path d="M22 2L39.32 12V32L22 42L4.68 32V12L22 2Z" stroke="#FFFFFF" stroke-width="2.2" fill="#0F2947"/>
+                                <path d="M22 6.5L35.42 14.25V29.75L22 37.5L8.58 29.75V14.25L22 6.5Z" stroke="#F2541B" stroke-width="2"/>
+                                <path d="M12.5 24.5C15.5 20.5 20 19 24.5 19C28 19 30.5 20.5 32 22.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                                <path d="M14 27.5H30" stroke="#F2541B" stroke-width="2.2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="flex flex-col leading-none">
+                            <span class="font-display font-extrabold text-xl tracking-tight text-white">
+                                Ресурсавто<span class="text-brand-orange">68</span>
+                            </span>
+                            <span class="font-mono text-[10px] tracking-[0.14em] text-slate-400 uppercase mt-1">
+                                АВТО · ЗАПЧАСТИ · ПОДБОР
+                            </span>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Навигация (десктоп) -->
+                <nav class="hidden lg:flex items-center gap-8" aria-label="Основная навигация">
+                    <a href="#services" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Направления</a>
+                    <a href="#request" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Заявка</a>
+                    <a href="#requisites" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Реквизиты</a>
+                    <a href="#contacts" class="text-sm font-medium text-slate-300 hover:text-white transition-colors">Контакты</a>
+                </nav>
+
+                <!-- Правая часть: телефон + кнопка связи + бургер -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    <a href="tel:+79935692306" class="js-phone-link hidden md:inline-flex items-center font-mono text-sm font-semibold text-white hover:text-brand-orange transition-colors">
+                        <span class="js-phone-text">+7 (993) 569-23-06</span>
+                    </a>
+                    <a href="#request" class="btn-sheen hidden sm:inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold text-white bg-brand-orange hover:bg-brand-orangeHover rounded-md transition-colors">
+                        Связаться
+                    </a>
+                    <button id="burger-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-md border border-white/15 text-white hover:bg-navy-800 focus:outline-none" aria-label="Открыть меню" aria-expanded="false">
+                        <svg id="burger-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="burger-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" d="M6 6l12 12M18 6L6 18"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Мобильное меню -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-navy-900 text-white pt-24 px-6 pb-8 flex flex-col justify-between translate-x-full opacity-0 pointer-events-none lg:hidden">
+        <nav class="flex flex-col divide-y divide-white/10 border-t border-b border-white/10">
+            <a href="#services" class="mobile-nav-link py-4 text-lg font-bold flex items-center justify-between">
+                <span>Направления</span>
+                <span class="font-mono text-xs text-brand-orange">01</span>
+            </a>
+            <a href="#request" class="mobile-nav-link py-4 text-lg font-bold flex items-center justify-between">
+                <span>Конструктор заявки</span>
+                <span class="font-mono text-xs text-brand-orange">02</span>
+            </a>
+            <a href="#requisites" class="mobile-nav-link py-4 text-lg font-bold flex items-center justify-between">
+                <span>Реквизиты ООО</span>
+                <span class="font-mono text-xs text-brand-orange">03</span>
+            </a>
+            <a href="#contacts" class="mobile-nav-link py-4 text-lg font-bold flex items-center justify-between">
+                <span>Контакты и офис</span>
+                <span class="font-mono text-xs text-brand-orange">04</span>
+            </a>
+        </nav>
+
+        <div class="space-y-4">
+            <div>
+                <div class="font-mono text-xs text-slate-400 uppercase mb-1">Прямой телефон</div>
+                <a href="tel:+79935692306" class="js-phone-link font-mono text-xl font-semibold text-white">
+                    <span class="js-phone-text">+7 (993) 569-23-06</span>
+                </a>
+            </div>
+            <div class="text-sm text-slate-400">
+                г. Тамбов, ул. Советская, д. 34, 5-й этаж, каб. № 23
+            </div>
+            <a href="#request" class="mobile-nav-link block w-full text-center py-3.5 bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold rounded-md transition-colors">
+                Оставить заявку
+            </a>
+        </div>
+    </div>
+
+    <main id="top">
+        <!-- ===================================================================== -->
+        <!-- 2. HERO-СЕКЦИЯ С ЖИВОЙ АНИМАЦИЕЙ ВЫЕЗЖАЮЩЕГО АВТОМОБИЛЯ               -->
+        <!-- ===================================================================== -->
+        <section id="hero-section" class="relative bg-navy-900 text-white pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-24 bg-blueprint-grid overflow-hidden">
+            <!-- Вертикальные инженерные направляющие -->
+            <div class="pointer-events-none absolute inset-0 max-w-7xl mx-auto border-x border-white/10"></div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                   
+                    <!-- Левая колонка: текст и CTA -->
+                    <div class="lg:col-span-6 z-10">
+                        <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-sm bg-navy-800/90 border border-white/15 mb-6 reveal">
+                            <span class="w-2 h-2 rounded-full bg-brand-orange status-dot shrink-0"></span>
+                            <span class="font-mono text-[11px] sm:text-xs tracking-wide text-slate-200 uppercase">
+                                Тамбов · Работаем по всей РФ · Юр. и физ. лица
+                            </span>
+                        </div>
+
+                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[50px] leading-[1.08] tracking-tightDisplay text-white mb-5 reveal delay-100">
+                            РесурсАвто<span class="text-brand-orange">68</span> — Авто. Запчасти. Подбор.
+                        </h1>
+
+                        <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-xl mb-8 reveal delay-200">
+                            Поставка запчастей для строительной и сельскохозяйственной техники по всей России. Подбор и продажа проверенных автомобилей, а также выкуп авто по рыночной цене в Тамбове.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 reveal delay-300">
+                            <a href="#request" class="btn-sheen inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold text-sm sm:text-base rounded-md transition-colors">
+                                <span>Подобрать запчасть / авто</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="square" d="M5 12h14M13 5l7 7-7 7"/>
+                                </svg>
+                            </a>
+                            <a href="#requisites" class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-navy-800/90 hover:bg-navy-700 text-white border border-white/15 font-semibold text-sm sm:text-base rounded-md transition-colors">
+                                <span>Карточка и реквизиты</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: ЖИВАЯ СЦЕНА С ВЫЕЗЖАЮЩИМ АВТОМОБИЛЕМ -->
+                    <div class="lg:col-span-6 relative">
+                        <div id="car-stage" class="car-stage relative rounded-md border border-white/12 bg-navy-950/70 p-4 sm:p-6 overflow-hidden">
+                           
+                            <!-- Техническая верхняя панель сцены -->
+                            <div class="flex items-center justify-between mb-2 relative z-20">
+                                <div class="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-slate-400">
+                                    <span class="text-brand-orange">SYS //</span>
+                                    <span>RESURSAVTO68_DRIVE</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button id="btn-flash-lights" type="button" class="px-2.5 py-1 rounded-sm bg-navy-800/90 hover:bg-navy-700 border border-white/15 font-mono text-[10px] uppercase text-slate-200 hover:text-white transition-colors" title="Моргнуть фарами">
+                                        Фары
+                                    </button>
+                                    <button id="btn-replay-car" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-navy-800/90 hover:bg-brand-orange border border-white/15 hover:border-brand-orange font-mono text-[10px] uppercase text-slate-200 hover:text-white transition-colors" title="Повторить выезд автомобиля">
+                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <path stroke-linecap="square" d="M3 12a9 9 0 103-6.7L3 8m0-5v5h5"/>
+                                        </svg>
+                                        <span>Выезд</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Интерактивный слой с 3D-параллаксом и SVG-автомобилем -->
+                            <div id="car-parallax" class="car-parallax-layer car-animate relative cursor-pointer select-none" title="Нажмите на автомобиль, чтобы моргнуть фарами">
+                                <svg id="hero-car-svg" viewBox="0 0 700 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto block">
+                                    <defs>
+                                        <!-- Градиент кузова: глубокий тёмно-синий металлик -->
+                                        <linearGradient id="bodyMetal" x1="80" y1="85" x2="600" y2="210" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#1E426B"/>
+                                            <stop offset="45%" stop-color="#112A48"/>
+                                            <stop offset="100%" stop-color="#081629"/>
+                                        </linearGradient>
+
+                                        <!-- Градиент остекления -->
+                                        <linearGradient id="glassTint" x1="210" y1="90" x2="420" y2="145" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#28507E" stop-opacity="0.95"/>
+                                            <stop offset="55%" stop-color="#0C2038" stop-opacity="0.95"/>
+                                            <stop offset="100%" stop-color="#071322" stop-opacity="0.98"/>
+                                        </linearGradient>
+
+                                        <!-- Конус света LED-фар -->
+                                        <linearGradient id="headlightCone" x1="572" y1="158" x2="700" y2="185" gradientUnits="userSpaceOnUse">
+                                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+                                            <stop offset="35%" stop-color="#FF9A6C" stop-opacity="0.22"/>
+                                            <stop offset="100%" stop-color="#F2541B" stop-opacity="0"/>
+                                        </linearGradient>
+
+                                        <!-- Отражение оранжевого габарита на дороге -->
+                                        <radialGradient id="tailRoadGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(92 216) scale(55 12)">
+                                            <stop offset="0%" stop-color="#F2541B" stop-opacity="0.45"/>
+                                            <stop offset="100%" stop-color="#F2541B" stop-opacity="0"/>
+                                        </radialGradient>
+
+                                        <!-- Тень под автомобилем -->
+                                        <radialGradient id="carShadow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(335 224) scale(265 14)">
+                                            <stop offset="0%" stop-color="#020810" stop-opacity="0.92"/>
+                                            <stop offset="75%" stop-color="#020810" stop-opacity="0.45"/>
+                                            <stop offset="100%" stop-color="#020810" stop-opacity="0"/>
+                                        </radialGradient>
+
+                                        <!-- Блик по кузову -->
+                                        <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+                                            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+                                            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+                                        </linearGradient>
+
+                                        <!-- Маска кузова для блика -->
+                                        <clipPath id="carBodyClip">
+                                            <path d="M90 156 L112 135 L198 122 C240 94 295 84 358 86 C410 88 450 105 486 125 L566 138 C584 142 595 154 596 170 L592 192 L542 194 C540 163 516 144 486 144 C456 144 432 163 430 194 L230 194 C228 163 204 144 174 144 C144 144 120 163 118 194 L88 188 L84 168 Z"/>
+                                        </clipPath>
+                                    </defs>
+
+                                    <!-- Перспективная инженерная дорожная сетка -->
+                                    <g opacity="0.55">
+                                        <!-- Горизонт -->
+                                        <line x1="0" y1="224" x2="700" y2="224" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+                                        <line x1="0" y1="242" x2="700" y2="242" stroke="rgba(255,255,255,0.10)" stroke-width="1"/>
+                                        <line x1="0" y1="264" x2="700" y2="264" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+                                        <!-- Бегущая разметка -->
+                                        <line x1="0" y1="233" x2="700" y2="233" stroke="#F2541B" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="18 30" class="road-dash-anim"/>
+                                        <!-- Перспективные линии -->
+                                        <line x1="120" y1="224" x2="40" y2="280" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+                                        <line x1="260" y1="224" x2="210" y2="280" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+                                        <line x1="420" y1="224" x2="450" y2="280" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+                                        <line x1="560" y1="224" x2="640" y2="280" stroke="rgba(255,255,255,0.09)" stroke-width="1"/>
+                                    </g>
+
+                                    <!-- Линии скорости при выезде -->
+                                    <g class="speed-lines" opacity="0">
+                                        <line x1="18" y1="126" x2="130" y2="126" stroke="#F2541B" stroke-width="2" stroke-linecap="round"/>
+                                        <line x1="4" y1="150" x2="96" y2="150" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="1.5" stroke-linecap="round"/>
+                                        <line x1="32" y1="176" x2="112" y2="176" stroke="#F2541B" stroke-opacity="0.7" stroke-width="1.5" stroke-linecap="round"/>
+                                    </g>
+
+                                    <!-- Группа выезжающего автомобиля -->
+                                    <g class="car-mover">
+                                        <!-- Тень и рефлексы на дороге -->
+                                        <ellipse cx="338" cy="224" rx="265" ry="13" fill="url(#carShadow)"/>
+                                        <ellipse cx="95" cy="220" rx="52" ry="10" fill="url(#tailRoadGlow)" class="taillight-glow"/>
+
+                                        <!-- Световые конусы LED-фар -->
+                                        <g id="headlight-beam-group" class="headlight-beam">
+                                            <polygon points="576,154 700,130 700,224 584,174" fill="url(#headlightCone)"/>
+                                            <ellipse cx="645" cy="223" rx="68" ry="8" fill="#FFFFFF" fill-opacity="0.14"/>
+                                        </g>
+
+                                        <!-- Кузов с кивком подвески при торможении -->
+                                        <g class="car-body-pitch">
+                                            <!-- Основной силуэт кузова -->
+                                            <path d="M90 156 L112 135 L198 122 C240 94 295 84 358 86 C410 88 450 105 486 125 L566 138 C584 142 595 154 596 170 L592 192 L542 194 C540 163 516 144 486 144 C456 144 432 163 430 194 L230 194 C228 163 204 144 174 144 C144 144 120 163 118 194 L88 188 L84 168 Z" fill="url(#bodyMetal)" stroke="#2F5A88" stroke-width="1.4"/>
+
+                                            <!-- Верхняя грань кузова и крыши -->
+                                            <path d="M198 122 C240 94 295 84 358 86 C410 88 450 105 486 125" stroke="#85B3E0" stroke-opacity="0.55" stroke-width="1.5" fill="none"/>
+
+                                            <!-- Остекление (боковые окна) -->
+                                            <path d="M214 124 C252 100 298 93 352 94 C394 95 430 108 460 126 L444 134 L224 134 Z" fill="url(#glassTint)" stroke="#4A76A8" stroke-width="1"/>
+                                            <!-- Центральная стойка -->
+                                            <path d="M336 94 L326 134" stroke="#0A1E36" stroke-width="4.5"/>
+                                            <!-- Зеркало заднего вида -->
+                                            <path d="M416 126 L432 121 L436 128 L420 132 Z" fill="#18395E" stroke="#F2541B" stroke-width="0.9"/>
+
+                                            <!-- ФИРМЕННАЯ СТРЕМИТЕЛЬНАЯ ОРАНЖЕВАЯ ЛИНИЯ (#F2541B) -->
+                                            <path d="M98 158 C170 156 265 150 385 144 C465 140 532 142 586 150" stroke="#F2541B" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                                            <path d="M236 178 L420 174" stroke="#F2541B" stroke-opacity="0.85" stroke-width="2" stroke-linecap="round"/>
+
+                                            <!-- Нижний сплиттер и порог -->
+                                            <path d="M232 194 L428 194 L422 200 L238 200 Z" fill="#061221"/>
+                                            <path d="M544 192 L594 190 L590 198 L542 198 Z" fill="#F2541B"/>
+
+                                            <!-- Задний диффузор -->
+                                            <path d="M86 184 L118 192 L114 198 L88 192 Z" fill="#061221"/>
+
+                                            <!-- Передняя LED-фара -->
+                                            <path d="M544 146 L584 150 L578 160 L548 156 Z" fill="#FFFFFF"/>
+                                            <path d="M546 153 L581 157" stroke="#F2541B" stroke-width="1.6" stroke-linecap="round"/>
+
+                                            <!-- Задний LED-фонарь (оранжево-красный) -->
+                                            <path d="M88 153 L116 151 L112 160 L86 161 Z" fill="#F2541B" class="taillight-glow"/>
+
+                                            <!-- Скользящий блик по кузову -->
+                                            <g clip-path="url(#carBodyClip)">
+                                                <rect x="0" y="70" width="90" height="150" fill="url(#sheenGrad)" transform="skewX(-24)" class="car-sheen-bar"/>
+                                            </g>
+                                        </g>
+
+                                        <!-- ЗАДНЕЕ КОЛЕСО (cx=174, cy=194) -->
+                                        <g>
+                                            <!-- Шина -->
+                                            <circle cx="174" cy="194" r="32" fill="#07111E" stroke="#1E354F" stroke-width="2"/>
+                                            <!-- Тормозной диск и оранжевый суппорт (неподвижные) -->
+                                            <circle cx="174" cy="194" r="19" fill="#13263D"/>
+                                            <path d="M186 181 A17 17 0 0 1 189 202" stroke="#F2541B" stroke-width="4.5" stroke-linecap="round"/>
+                                            <!-- Вращающийся многоспицевый диск -->
+                                            <g class="wheel-rear-spin">
+                                                <circle cx="174" cy="194" r="22" fill="none" stroke="#B7C8DC" stroke-width="2.2"/>
+                                                <line x1="174" y1="172" x2="174" y2="216" stroke="#9CB3CC" stroke-width="2"/>
+                                                <line x1="152" y1="194" x2="196" y2="194" stroke="#9CB3CC" stroke-width="2"/>
+                                                <line x1="158.5" y1="178.5" x2="189.5" y2="209.5" stroke="#9CB3CC" stroke-width="1.8"/>
+                                                <line x1="189.5" y1="178.5" x2="158.5" y2="209.5" stroke="#9CB3CC" stroke-width="1.8"/>
+                                                <circle cx="174" cy="194" r="5" fill="#0A1E36" stroke="#F2541B" stroke-width="1.8"/>
+                                            </g>
+                                        </g>
+
+                                        <!-- ПЕРЕДНЕЕ КОЛЕСО (cx=486, cy=194) -->
+                                        <g>
+                                            <!-- Шина -->
+                                            <circle cx="486" cy="194" r="32" fill="#07111E" stroke="#1E354F" stroke-width="2"/>
+                                            <!-- Тормозной диск и оранжевый суппорт (неподвижные) -->
+                                            <circle cx="486" cy="194" r="19" fill="#13263D"/>
+                                            <path d="M472 182 A17 17 0 0 0 470 203" stroke="#F2541B" stroke-width="4.5" stroke-linecap="round"/>
+                                            <!-- Вращающийся многоспицевый диск -->
+                                            <g class="wheel-front-spin">
+                                                <circle cx="486" cy="194" r="22" fill="none" stroke="#B7C8DC" stroke-width="2.2"/>
+                                                <line x1="486" y1="172" x2="486" y2="216" stroke="#9CB3CC" stroke-width="2"/>
+                                                <line x1="464" y1="194" x2="508" y2="194" stroke="#9CB3CC" stroke-width="2"/>
+                                                <line x1="470.5" y1="178.5" x2="501.5" y2="209.5" stroke="#9CB3CC" stroke-width="1.8"/>
+                                                <line x1="501.5" y1="178.5" x2="470.5" y2="209.5" stroke="#9CB3CC" stroke-width="1.8"/>
+                                                <circle cx="486" cy="194" r="5" fill="#0A1E36" stroke="#F2541B" stroke-width="1.8"/>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </svg>
+                            </div>
+
+                            <!-- Нижняя техническая строка сцены -->
+                            <div class="mt-2 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] text-slate-400">
+                                <span>Клик по авто — моргнуть фарами</span>
+                                <span class="text-slate-300">ИНН <span class="text-brand-orange">6800020575</span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 3. ЖИВАЯ БЕГУЩАЯ СТРОКА БРЕНДОВ ТЕХНИКИ (MARQUEE STRIP)               -->
+        <!-- ===================================================================== -->
+        <div class="bg-white border-b border-surface-border py-4 overflow-hidden marquee-wrapper" aria-label="Бренды обслуживаемой техники">
+            <div class="marquee-track font-mono text-xs sm:text-sm font-semibold tracking-[0.12em] text-navy-900 uppercase">
+                <div class="flex items-center gap-6 pr-6">
+                    <span>JCB</span><span class="text-brand-orange">·</span>
+                    <span>CATERPILLAR (CAT)</span><span class="text-brand-orange">·</span>
+                    <span>KOMATSU</span><span class="text-brand-orange">·</span>
+                    <span>VOLVO</span><span class="text-brand-orange">·</span>
+                    <span>HITACHI</span><span class="text-brand-orange">·</span>
+                    <span>HYUNDAI</span><span class="text-brand-orange">·</span>
+                    <span>XCMG</span><span class="text-brand-orange">·</span>
+                    <span>SANY</span><span class="text-brand-orange">·</span>
+                    <span>LIUGONG</span><span class="text-brand-orange">·</span>
+                    <span>SDLG</span><span class="text-brand-orange">·</span>
+                    <span>SHANTUI</span><span class="text-brand-orange">·</span>
+                    <span>LONKING</span><span class="text-brand-orange">·</span>
+                    <span>CLAAS</span><span class="text-brand-orange">·</span>
+                </div>
+                <div class="flex items-center gap-6 pr-6" aria-hidden="true">
+                    <span>JCB</span><span class="text-brand-orange">·</span>
+                    <span>CATERPILLAR (CAT)</span><span class="text-brand-orange">·</span>
+                    <span>KOMATSU</span><span class="text-brand-orange">·</span>
+                    <span>VOLVO</span><span class="text-brand-orange">·</span>
+                    <span>HITACHI</span><span class="text-brand-orange">·</span>
+                    <span>HYUNDAI</span><span class="text-brand-orange">·</span>
+                    <span>XCMG</span><span class="text-brand-orange">·</span>
+                    <span>SANY</span><span class="text-brand-orange">·</span>
+                    <span>LIUGONG</span><span class="text-brand-orange">·</span>
+                    <span>SDLG</span><span class="text-brand-orange">·</span>
+                    <span>SHANTUI</span><span class="text-brand-orange">·</span>
+                    <span>LONKING</span><span class="text-brand-orange">·</span>
+                    <span>CLAAS</span><span class="text-brand-orange">·</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- 4. СЕКЦИЯ «НАПРАВЛЕНИЯ РАБОТЫ» (ШВЕЙЦАРСКАЯ СЕТКА 01–04)              -->
+        <!-- ===================================================================== -->
+        <section id="services" class="py-16 sm:py-24 border-b border-surface-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+                    <div>
+                        <div class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-orange mb-2">
+                            01 // ПРОФИЛЬ КОМПАНИИ
+                        </div>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tightDisplay text-ink-primary">
+                            Направления работы
+                        </h2>
+                    </div>
+                    <p class="text-sm sm:text-base text-ink-secondary max-w-md">
+                        Комплектуем строительную и сельскохозяйственную технику по всей РФ и закрываем сделки с легковыми автомобилями в Тамбове.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 01 -->
+                    <article class="service-card bg-white border border-surface-border rounded-md p-6 sm:p-8 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-mono text-2xl sm:text-3xl font-bold text-navy-900/20">01</span>
+                                <a href="#request" data-jump-tab="spec" class="jump-tab-trigger inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink-muted hover:text-brand-orange transition-colors">
+                                    <span>Запросить</span>
+                                    <svg class="card-arrow w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10"/>
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink-primary mb-3">
+                                Запчасти для строительной и спецтехники
+                            </h3>
+                            <p class="text-sm sm:text-base text-ink-secondary leading-relaxed mb-6">
+                                Запчасти для экскаваторов, погрузчиков и экскаваторов-погрузчиков JCB, Caterpillar (CAT), Komatsu, Volvo, Hitachi, Hyundai, а также китайской спецтехники XCMG, SANY, LiuGong, SDLG, Shantui и Lonking. Подбор по марке, модели, артикулу или фото. Поставка по всей РФ юрлицам и физлицам.
+                            </p>
+                        </div>
+                        <div class="pt-5 border-t border-surface-border flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">JCB</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">CAT</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Komatsu</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Volvo</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Hitachi</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Hyundai</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">XCMG / SANY / SDLG</span>
+                        </div>
+                    </article>
+
+                    <!-- 02 -->
+                    <article class="service-card bg-white border border-surface-border rounded-md p-6 sm:p-8 flex flex-col justify-between reveal delay-100">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-mono text-2xl sm:text-3xl font-bold text-navy-900/20">02</span>
+                                <a href="#request" data-jump-tab="agro" class="jump-tab-trigger inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink-muted hover:text-brand-orange transition-colors">
+                                    <span>Запросить</span>
+                                    <svg class="card-arrow w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10"/>
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink-primary mb-3">
+                                Запчасти для сельхозтехники
+                            </h3>
+                            <p class="text-sm sm:text-base text-ink-secondary leading-relaxed mb-6">
+                                Поставка комплектующих для CLAAS (зерноуборочные и кормоуборочные комбайны, тракторы, пресс-подборщики, кормозаготовительное оборудование) и другой сельскохозяйственной техники. Оперативный подбор по модели и артикулу.
+                            </p>
+                        </div>
+                        <div class="pt-5 border-t border-surface-border flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">CLAAS</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Комбайны</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Тракторы</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Пресс-подборщики</span>
+                        </div>
+                    </article>
+
+                    <!-- 03 -->
+                    <article class="service-card bg-white border border-surface-border rounded-md p-6 sm:p-8 flex flex-col justify-between reveal">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-mono text-2xl sm:text-3xl font-bold text-navy-900/20">03</span>
+                                <a href="#request" data-jump-tab="selection" class="jump-tab-trigger inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink-muted hover:text-brand-orange transition-colors">
+                                    <span>Запросить</span>
+                                    <svg class="card-arrow w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10"/>
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink-primary mb-3">
+                                Подбор и продажа автомобилей
+                            </h3>
+                            <p class="text-sm sm:text-base text-ink-secondary leading-relaxed mb-6">
+                                Помощь с подбором легкового транспорта и продажа проверенных автомобилей в Тамбове: проверка истории, «зелёная» Автотека, чистота документов и подтверждённое техническое состояние.
+                            </p>
+                        </div>
+                        <div class="pt-5 border-t border-surface-border flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Подбор авто</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">«Зелёная» Автотека</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Осмотр в Тамбове</span>
+                        </div>
+                    </article>
+
+                    <!-- 04 -->
+                    <article class="service-card bg-white border border-surface-border rounded-md p-6 sm:p-8 flex flex-col justify-between reveal delay-100">
+                        <div>
+                            <div class="flex items-center justify-between mb-6">
+                                <span class="font-mono text-2xl sm:text-3xl font-bold text-navy-900/20">04</span>
+                                <a href="#request" data-jump-tab="buyout" class="jump-tab-trigger inline-flex items-center gap-1 font-mono text-xs font-semibold text-ink-muted hover:text-brand-orange transition-colors">
+                                    <span>Оценить авто</span>
+                                    <svg class="card-arrow w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10"/>
+                                    </svg>
+                                </a>
+                            </div>
+                            <h3 class="font-display font-bold text-xl sm:text-2xl text-ink-primary mb-3">
+                                Выкуп автомобилей по рыночной цене
+                            </h3>
+                            <p class="text-sm sm:text-base text-ink-secondary leading-relaxed mb-6">
+                                Рассматриваем любые марки, любые годы выпуска и любое состояние — на ходу, с неисправностями, после ДТП или требующие ремонта. Быстрая предварительная оценка по фото и характеристикам.
+                            </p>
+                        </div>
+                        <div class="pt-5 border-t border-surface-border flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Любые марки</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">После ДТП и на ходу</span>
+                            <span class="font-mono text-[11px] font-medium px-2 py-1 bg-surface-bg border border-surface-border text-navy-900 rounded-sm">Рыночная оценка</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 5. СЕКЦИЯ «ИНТЕРАКТИВНЫЙ КОНСТРУКТОР ЗАЯВКИ» (4 ВКЛАДКИ)              -->
+        <!-- ===================================================================== -->
+        <section id="request" class="py-16 sm:py-24 bg-white border-b border-surface-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 reveal">
+                    <div class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-orange mb-2">
+                        02 // БЫСТРЫЙ ЗАПРОС
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tightDisplay text-ink-primary mb-3">
+                        Конструктор заявки
+                    </h2>
+                    <p class="text-sm sm:text-base text-ink-secondary max-w-2xl">
+                        Выберите направление и укажите параметры — готовый текст обращения сформируется автоматически для отправки в Telegram, WhatsApp, на почту или копирования.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Левая колонка: 4 вкладки + динамические поля -->
+                    <div class="lg:col-span-7 bg-surface-bg border border-surface-border rounded-md p-5 sm:p-7 reveal">
+                        <!-- Переключатель из 4 вкладок -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1 bg-white border border-surface-border rounded-md mb-6" role="tablist">
+                            <button type="button" data-tab="spec" class="req-tab-btn py-2.5 px-2.5 text-xs font-semibold rounded-sm transition-all bg-navy-900 text-white" role="tab" aria-selected="true">
+                                Спецтехника
+                            </button>
+                            <button type="button" data-tab="agro" class="req-tab-btn py-2.5 px-2.5 text-xs font-semibold rounded-sm transition-all text-ink-secondary hover:text-navy-900" role="tab" aria-selected="false">
+                                Сельхозтехника
+                            </button>
+                            <button type="button" data-tab="selection" class="req-tab-btn py-2.5 px-2.5 text-xs font-semibold rounded-sm transition-all text-ink-secondary hover:text-navy-900" role="tab" aria-selected="false">
+                                Подбор авто
+                            </button>
+                            <button type="button" data-tab="buyout" class="req-tab-btn py-2.5 px-2.5 text-xs font-semibold rounded-sm transition-all text-ink-secondary hover:text-navy-900" role="tab" aria-selected="false">
+                                Выкуп авто
+                            </button>
+                        </div>
+
+                        <!-- Панель 1: Запчасти спецтехники -->
+                        <div id="tab-spec" class="req-tab-panel space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="spec-model" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Марка и модель техники</label>
+                                    <input id="spec-model" type="text" placeholder="JCB 3CX / CAT 320 / XCMG" class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange">
+                                </div>
+                                <div>
+                                    <label for="spec-sku" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Артикул или деталь</label>
+                                    <input id="spec-sku" type="text" placeholder="Артикул / название узла" class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="spec-comment" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Комментарий / город доставки</label>
+                                <textarea id="spec-comment" rows="2" placeholder="Юрлицо или физлицо, количество, срочность..." class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Панель 2: Запчасти сельхозтехники -->
+                        <div id="tab-agro" class="req-tab-panel hidden space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="agro-model" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Техника и модель</label>
+                                    <input id="agro-model" type="text" placeholder="CLAAS Tucano / Lexion / трактор" class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange">
+                                </div>
+                                <div>
+                                    <label for="agro-sku" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Артикул детали</label>
+                                    <input id="agro-sku" type="text" placeholder="Каталожный номер / описание" class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="agro-comment" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Комментарий / регион</label>
+                                <textarea id="agro-comment" rows="2" placeholder="Сроки поставки, регион, формат оплаты..." class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Панель 3: Покупка и подбор авто -->
+                        <div id="tab-selection" class="req-tab-panel hidden space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="sel-model" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Желаемая марка / модель</label>
+                                    <input id="sel-model" type="text" placeholder="Седан / кроссовер / конкретная модель" class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange">
+                                </div>
+                                <div>
+                                    <label for="sel-budget" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Бюджет</label>
+                                    <input id="sel-budget" type="text" placeholder="Например: до 1 200 000 ₽" class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange">
+                                </div>
+                            </div>
+                            <div>
+                                <label for="sel-notes" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Требования к автомобилю</label>
+                                <textarea id="sel-notes" rows="2" placeholder="Год выпуска, коробка передач, пробег, комплектация..." class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Панель 4: Выкуп авто -->
+                        <div id="tab-buyout" class="req-tab-panel hidden space-y-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="buyout-model" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Марка и модель</label>
+                                    <input id="buyout-model" type="text" placeholder="Например: LADA XRAY" class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange">
+                                </div>
+                                <div>
+                                    <label for="buyout-year" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Год выпуска</label>
+                                    <input id="buyout-year" type="text" placeholder="Например: 2021" class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange">
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="buyout-mileage" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Пробег</label>
+                                    <input id="buyout-mileage" type="text" placeholder="Например: 54 000 км" class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange">
+                                </div>
+                                <div>
+                                    <label for="buyout-condition" class="block font-mono text-xs uppercase text-ink-muted mb-1.5">Состояние</label>
+                                    <select id="buyout-condition" class="req-input w-full px-3.5 py-2.5 bg-white border border-surface-border rounded-md text-sm text-ink-primary focus:outline-none focus:border-brand-orange">
+                                        <option value="На ходу">На ходу</option>
+                                        <option value="Требует ремонта">Требует ремонта</option>
+                                        <option value="После ДТП">После ДТП</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: предпросмотр и отправка -->
+                    <div class="lg:col-span-5 bg-navy-900 text-white rounded-md p-6 sm:p-7 border border-navy-800 reveal delay-100">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-mono text-xs uppercase tracking-wider text-slate-400">Готовое сообщение</span>
+                            <span class="font-mono text-[11px] text-brand-orange">AUTO-SYNC</span>
+                        </div>
+
+                        <pre id="request-preview" class="font-mono text-xs sm:text-[13px] leading-relaxed text-slate-200 bg-navy-950/90 border border-white/10 rounded-md p-4 whitespace-pre-wrap break-words min-h-[138px] mb-5"></pre>
+
+                        <div class="space-y-2.5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <a id="btn-send-tg" href="#" target="_blank" rel="noopener noreferrer" class="btn-sheen inline-flex items-center justify-center gap-2 px-4 py-3 bg-brand-orange hover:bg-brand-orangeHover text-white font-semibold text-sm rounded-md transition-colors">
+                                    <span>Telegram</span>
+                                </a>
+                                <a id="btn-send-wa" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-navy-800 hover:bg-navy-700 text-white border border-white/15 font-semibold text-sm rounded-md transition-colors">
+                                    <span>WhatsApp</span>
+                                </a>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                <a id="btn-send-mail" href="#" class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-navy-800 hover:bg-navy-700 text-white border border-white/15 font-semibold text-sm rounded-md transition-colors">
+                                    <span>На Email</span>
+                                </a>
+                                <button id="btn-copy-request" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-3 bg-white/10 hover:bg-white/20 text-white font-semibold text-sm rounded-md transition-colors">
+                                    <span>Скопировать текст</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 6. СЕКЦИЯ «КАРТОЧКА ОРГАНИЗАЦИИ И БАНКОВСКИЕ РЕКВИЗИТЫ» (B2B)         -->
+        <!-- ===================================================================== -->
+        <section id="requisites" class="py-16 sm:py-24 border-b border-surface-border">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+                    <div>
+                        <div class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-orange mb-2">
+                            03 // КАРТОЧКА ОРГАНИЗАЦИИ
+                        </div>
+                        <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tightDisplay text-ink-primary">
+                            Реквизиты ООО «РЕСУРСАВТО68»
+                        </h2>
+                        <p class="text-sm text-ink-secondary mt-2">
+                            Нажмите на любую строку для мгновенного копирования значения в буфер обмена.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button id="btn-copy-all-req" type="button" class="btn-sheen inline-flex items-center gap-2 px-4 py-3 bg-navy-900 hover:bg-navy-800 text-white text-sm font-semibold rounded-md transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <rect x="9" y="9" width="13" height="13" rx="1"/>
+                                <path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/>
+                            </svg>
+                            <span>Скопировать все реквизиты</span>
+                        </button>
+                        <button id="btn-download-req" type="button" class="inline-flex items-center gap-2 px-4 py-3 bg-white hover:bg-slate-100 text-ink-primary border border-surface-border text-sm font-semibold rounded-md transition-colors">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="square" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a1 1 0 001 1h14a1 1 0 001-1v-2"/>
+                            </svg>
+                            <span>Скачать реквизиты (.txt)</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 reveal">
+                    <!-- Общие сведения -->
+                    <div class="bg-white border border-surface-border rounded-md overflow-hidden">
+                        <div class="px-5 py-3.5 bg-surface-bg border-b border-surface-border flex items-center justify-between">
+                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary">Общие сведения</span>
+                            <span class="font-mono text-[11px] text-ink-muted">Юридическое лицо</span>
+                        </div>
+                        <div class="divide-y divide-surface-border">
+                            <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-4 group" data-copy-label="Полное наименование" data-copy-value="Общество с ограниченной ответственностью «РЕСУРСАВТО68»">
+                                <div>
+                                    <div class="text-xs text-ink-muted mb-0.5">Полное наименование</div>
+                                    <div class="text-sm font-medium text-ink-primary">Общество с ограниченной ответственностью «РЕСУРСАВТО68»</div>
+                                </div>
+                                <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                </span>
+                            </button>
+
+                            <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-4 group" data-copy-label="ИНН" data-copy-value="6800020575">
+                                <div>
+                                    <div class="text-xs text-ink-muted mb-0.5">ИНН</div>
+                                    <div class="font-mono text-sm font-semibold text-ink-primary">6800020575</div>
+                                </div>
+                                <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                </span>
+                            </button>
+
+                            <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-4 group" data-copy-label="Генеральный директор" data-copy-value="Башкиров Яромир Михайлович">
+                                <div>
+                                    <div class="text-xs text-ink-muted mb-0.5">Генеральный директор</div>
+                                    <div class="text-sm font-medium text-ink-primary">Башкиров Яромир Михайлович</div>
+                                </div>
+                                <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                </span>
+                            </button>
+
+                            <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-4 group" data-copy-label="Адрес организации" data-copy-value="Тамбовская область, г. Тамбов, ул. Советская, д. 34">
+                                <div>
+                                    <div class="text-xs text-ink-muted mb-0.5">Адрес организации</div>
+                                    <div class="text-sm font-medium text-ink-primary">Тамбовская область, г. Тамбов, ул. Советская, д. 34</div>
+                                </div>
+                                <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                </span>
+                            </button>
+
+                            <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-4 group" data-copy-label="Телефон" data-copy-value="+7 (993) 569-23-06">
+                                <div>
+                                    <div class="text-xs text-ink-muted mb-0.5">Телефон</div>
+                                    <div class="font-mono text-sm font-semibold text-ink-primary">+7 (993) 569-23-06</div>
+                                </div>
+                                <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                </span>
+                            </button>
+
+                            <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-4 group" data-copy-label="Электронная почта" data-copy-value="resursavto68@gmail.com">
+                                <div>
+                                    <div class="text-xs text-ink-muted mb-0.5">Электронная почта</div>
+                                    <div class="font-mono text-sm font-semibold text-ink-primary">resursavto68@gmail.com</div>
+                                </div>
+                                <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Банковские реквизиты -->
+                    <div class="bg-white border border-surface-border rounded-md overflow-hidden">
+                        <div class="px-5 py-3.5 bg-surface-bg border-b border-surface-border flex items-center justify-between">
+                            <span class="font-mono text-xs font-semibold uppercase tracking-wider text-ink-primary">Банковские реквизиты</span>
+                            <span class="font-mono text-[11px] text-ink-muted">Безналичный расчёт</span>
+                        </div>
+                        <div class="divide-y divide-surface-border">
+                            <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-4 group" data-copy-label="Расчётный счёт" data-copy-value="40702810512010959834">
+                                <div>
+                                    <div class="text-xs text-ink-muted mb-0.5">Расчётный счёт</div>
+                                    <div class="font-mono text-sm font-semibold text-ink-primary break-all">40702810512010959834</div>
+                                </div>
+                                <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                </span>
+                            </button>
+
+                            <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-4 group" data-copy-label="Банк" data-copy-value="Филиал «Корпоративный» ПАО «Совкомбанк», г. Москва">
+                                <div>
+                                    <div class="text-xs text-ink-muted mb-0.5">Банк</div>
+                                    <div class="text-sm font-medium text-ink-primary">Филиал «Корпоративный» ПАО «Совкомбанк», г. Москва</div>
+                                </div>
+                                <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                </span>
+                            </button>
+
+                            <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-4 group" data-copy-label="БИК банка" data-copy-value="044525360">
+                                <div>
+                                    <div class="text-xs text-ink-muted mb-0.5">БИК банка</div>
+                                    <div class="font-mono text-sm font-semibold text-ink-primary">044525360</div>
+                                </div>
+                                <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                </span>
+                            </button>
+
+                            <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-4 group" data-copy-label="Корреспондентский счёт" data-copy-value="30101810445250000360">
+                                <div>
+                                    <div class="text-xs text-ink-muted mb-0.5">Корреспондентский счёт</div>
+                                    <div class="font-mono text-sm font-semibold text-ink-primary break-all">30101810445250000360</div>
+                                </div>
+                                <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                </span>
+                            </button>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-surface-border">
+                                <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-2 group" data-copy-label="ИНН банка" data-copy-value="4401116480">
+                                    <div>
+                                        <div class="text-xs text-ink-muted mb-0.5">ИНН банка</div>
+                                        <div class="font-mono text-sm font-semibold text-ink-primary">4401116480</div>
+                                    </div>
+                                    <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-2 group" data-copy-label="КПП банка" data-copy-value="770343003">
+                                    <div>
+                                        <div class="text-xs text-ink-muted mb-0.5">КПП банка</div>
+                                        <div class="font-mono text-sm font-semibold text-ink-primary">770343003</div>
+                                    </div>
+                                    <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                    </span>
+                                </button>
+
+                                <button type="button" class="copy-row w-full text-left px-5 py-3.5 hover:bg-surface-bg/70 transition-colors flex items-start justify-between gap-2 group" data-copy-label="ОГРН банка" data-copy-value="1144400000425">
+                                    <div>
+                                        <div class="text-xs text-ink-muted mb-0.5">ОГРН банка</div>
+                                        <div class="font-mono text-sm font-semibold text-ink-primary">1144400000425</div>
+                                    </div>
+                                    <span class="text-ink-muted group-hover:text-brand-orange transition-colors shrink-0 mt-1">
+                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- 7. СЕКЦИЯ «КОНТАКТЫ И КАК НАС НАЙТИ»                                  -->
+        <!-- ===================================================================== -->
+        <section id="contacts" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 reveal">
+                    <div class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-orange mb-2">
+                        04 // СВЯЗЬ И ЛОКАЦИЯ
+                    </div>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl tracking-tightDisplay text-ink-primary">
+                        Контакты и как нас найти
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                    <!-- Левая колонка: адрес и прямые кнопки связи -->
+                    <div class="lg:col-span-5 bg-surface-bg border border-surface-border rounded-md p-6 sm:p-8 flex flex-col justify-between reveal">
+                        <div class="space-y-6">
+                            <div>
+                                <div class="font-mono text-xs uppercase text-ink-muted mb-1.5">Адрес офиса</div>
+                                <div class="font-display font-bold text-lg text-ink-primary leading-snug">
+                                    Тамбовская область, г. Тамбов, ул. Советская, д. 34
+                                </div>
+                                <div class="font-mono text-sm font-semibold text-brand-orange mt-1">
+                                    5-й этаж, кабинет № 23
+                                </div>
+                                <p class="text-sm text-ink-secondary mt-2 leading-relaxed">
+                                    Ориентир: здание, где находятся кофейня Bongiorno и «ТамбовГражданПроект».
+                                </p>
+                            </div>
+
+                            <div class="pt-5 border-t border-surface-border">
+                                <div class="font-mono text-xs uppercase text-ink-muted mb-1.5">Телефон</div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <a href="tel:+79935692306" class="js-phone-link font-mono text-xl font-semibold text-ink-primary hover:text-brand-orange transition-colors">
+                                        <span class="js-phone-text">+7 (993) 569-23-06</span>
+                                    </a>
+                                    <button type="button" class="copy-row p-2 rounded-md bg-white border border-surface-border text-ink-muted hover:text-brand-orange hover:border-brand-orange transition-colors" data-copy-label="Телефон" data-copy-value="+7 (993) 569-23-06" title="Скопировать телефон">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 border-t border-surface-border">
+                                <div class="font-mono text-xs uppercase text-ink-muted mb-2.5">Мессенджеры</div>
+                                <div class="flex flex-wrap gap-2">
+                                    <a id="contact-tg-link" href="https://t.me/+79935692306" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-navy-900 hover:text-white border border-surface-border rounded-md text-xs font-mono font-semibold text-ink-primary transition-colors">
+                                        Telegram
+                                    </a>
+                                    <a id="contact-wa-link" href="https://wa.me/79935692306" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-navy-900 hover:text-white border border-surface-border rounded-md text-xs font-mono font-semibold text-ink-primary transition-colors">
+                                        WhatsApp
+                                    </a>
+                                    <a id="contact-max-link" href="#" class="inline-flex items-center gap-2 px-3.5 py-2 bg-white hover:bg-navy-900 hover:text-white border border-surface-border rounded-md text-xs font-mono font-semibold text-ink-primary transition-colors">
+                                        MAX
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="pt-5 border-t border-surface-border">
+                                <div class="font-mono text-xs uppercase text-ink-muted mb-1.5">Электронная почта</div>
+                                <div class="flex items-center justify-between gap-3">
+                                    <a href="mailto:resursavto68@gmail.com" class="js-email-link font-mono text-sm sm:text-base font-semibold text-ink-primary hover:text-brand-orange transition-colors break-all">
+                                        <span class="js-email-text">resursavto68@gmail.com</span>
+                                    </a>
+                                    <button type="button" class="copy-row p-2 rounded-md bg-white border border-surface-border text-ink-muted hover:text-brand-orange hover:border-brand-orange transition-colors" data-copy-label="Email" data-copy-value="resursavto68@gmail.com" title="Скопировать Email">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="1"/><path d="M5 15H4a1 1 0 01-1-1V4a1 1 0 011-1h10a1 1 0 011 1v1"/></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Правая колонка: карта и маршрут -->
+                    <div class="lg:col-span-7 bg-surface-bg border border-surface-border rounded-md overflow-hidden flex flex-col reveal delay-100">
+                        <div class="relative flex-1 min-h-[340px] sm:min-h-[400px]">
+                            <iframe
+                                src="https://yandex.ru/map-widget/v1/?ll=41.456221%2C52.711618&z=16&text=%D0%A2%D0%B0%D0%BC%D0%B1%D0%BE%D0%B2%2C%20%D1%83%D0%BB.%20%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B0%D1%8F%2C%2034"
+                                class="w-full h-full border-0 absolute inset-0"
+                                allowfullscreen="true"
+                                loading="lazy"
+                                title="Яндекс Карты — ООО РЕСУРСАВТО68, Тамбов, ул. Советская, д. 34">
+                            </iframe>
+                        </div>
+                        <div class="p-4 bg-white border-t border-surface-border flex flex-wrap items-center justify-between gap-3">
+                            <span class="font-mono text-xs text-ink-muted">52.711618, 41.456221 · Тамбов, ул. Советская, 34</span>
+                            <a href="https://yandex.ru/maps/?rtext=~52.711618,41.456221&rtt=auto" target="_blank" rel="noopener noreferrer" class="btn-sheen inline-flex items-center gap-2 px-4 py-2.5 bg-navy-900 hover:bg-navy-800 text-white text-xs font-semibold rounded-md transition-colors">
+                                <span>Построить маршрут в Яндекс Картах</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="square" d="M7 17L17 7M7 7h10v10"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- 8. СТРОГИЙ ТЁМНЫЙ ФУТЕР                                               -->
+    <!-- ===================================================================== -->
+    <footer class="bg-navy-900 text-white border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-10 border-b border-white/10">
+                <div class="md:col-span-5 space-y-4">
+                    <a href="#top" class="inline-flex items-center gap-3 focus:outline-none">
+                        <div class="js-logo-container js-logo-footer flex items-center gap-3">
+                            <div class="w-9 h-9 flex items-center justify-center shrink-0">
+                                <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-9 h-9">
+                                    <path d="M22 2L39.32 12V32L22 42L4.68 32V12L22 2Z" stroke="#FFFFFF" stroke-width="2.2"/>
+                                    <path d="M22 6.5L35.42 14.25V29.75L22 37.5L8.58 29.75V14.25L22 6.5Z" stroke="#F2541B" stroke-width="2"/>
+                                    <path d="M12.5 24.5C15.5 20.5 20 19 24.5 19C28 19 30.5 20.5 32 22.8" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                                    <path d="M14 27.5H30" stroke="#F2541B" stroke-width="2.2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <div class="flex flex-col leading-none">
+                                <span class="font-display font-extrabold text-lg tracking-tight text-white">
+                                    Ресурсавто<span class="text-brand-orange">68</span>
+                                </span>
+                                <span class="font-mono text-[9px] tracking-[0.14em] text-slate-400 uppercase mt-1">
+                                    АВТО · ЗАПЧАСТИ · ПОДБОР
+                                </span>
+                            </div>
+                        </div>
+                    </a>
+                    <div class="text-sm text-slate-400 space-y-1">
+                        <div>ООО «РЕСУРСАВТО68»</div>
+                        <div class="font-mono text-xs text-slate-400">ИНН 6800020575 · г. Тамбов, ул. Советская, д. 34</div>
+                    </div>
+                </div>
+
+                <div class="md:col-span-3">
+                    <div class="font-mono text-xs uppercase tracking-wider text-slate-400 mb-3">Навигация</div>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li><a href="#services" class="hover:text-brand-orange transition-colors">Направления</a></li>
+                        <li><a href="#request" class="hover:text-brand-orange transition-colors">Конструктор заявки</a></li>
+                        <li><a href="#requisites" class="hover:text-brand-orange transition-colors">Реквизиты</a></li>
+                        <li><a href="#contacts" class="hover:text-brand-orange transition-colors">Контакты</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 flex flex-col justify-between items-start md:items-end gap-6">
+                    <div class="md:text-right space-y-1.5">
+                        <div class="font-mono text-xs uppercase tracking-wider text-slate-400">Контакты</div>
+                        <div>
+                            <a href="tel:+79935692306" class="js-phone-link font-mono text-base font-semibold text-white hover:text-brand-orange transition-colors">
+                                <span class="js-phone-text">+7 (993) 569-23-06</span>
+                            </a>
+                        </div>
+                        <div>
+                            <a href="mailto:resursavto68@gmail.com" class="js-email-link font-mono text-sm text-slate-300 hover:text-brand-orange transition-colors">
+                                <span class="js-email-text">resursavto68@gmail.com</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#top" class="inline-flex items-center gap-2 px-3.5 py-2 bg-navy-800 hover:bg-navy-700 border border-white/15 rounded-md font-mono text-xs text-slate-200 transition-colors">
+                        <span>Наверх</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" d="M12 19V5M5 12l7-7 7 7"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+                <div>© <span id="current-year"></span> ООО «РЕСУРСАВТО68». Все права защищены.</div>
+                <div class="font-mono">resursavto68.ru</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Плавающая кнопка «Наверх» при прокрутке -->
+    <a id="floating-top-btn" href="#top" aria-label="Вернуться наверх" class="fixed bottom-5 left-5 z-40 w-11 h-11 rounded-md bg-navy-900 hover:bg-brand-orange text-white border border-white/15 shadow-lg flex items-center justify-center opacity-0 pointer-events-none translate-y-3 transition-all duration-300">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="square" d="M12 19V5M5 12l7-7 7 7"/>
+        </svg>
+    </a>
+
+    <!-- Контейнер для Toast-уведомлений -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full px-4 sm:px-0"></div>
+
+    <!-- ===================================================================== -->
+    <!-- ЕДИНАЯ КОНФИГУРАЦИЯ И СКРИПТ ИНТЕРАКТИВА                              -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * =====================================================================
+         * ЕДИНАЯ КОНФИГУРАЦИЯ САЙТА (SITE_CONFIG)
+         * Вставьте прямую ссылку на логотип в logoUrl — он автоматически
+         * заменит векторный бейдж в шапке и футере.
+         * =====================================================================
+         */
+        const SITE_CONFIG = {
+            logoUrl: "",
+            phoneDisplay: "+7 (993) 569-23-06",
+            phoneRaw: "+79935692306",
+            email: "resursavto68@gmail.com",
+            telegramUrl: "https://t.me/+79935692306",
+            whatsappUrl: "https://wa.me/79935692306",
+            maxUrl: ""
+        };
+
+        /**
+         * Полный текст реквизитов для копирования и скачивания .txt
+         */
+        const FULL_REQUISITES_TEXT = [
+            "КАРТОЧКА ОРГАНИЗАЦИИ — ООО «РЕСУРСАВТО68»",
+            "--------------------------------------------------",
+            "ОБЩИЕ СВЕДЕНИЯ:",
+            "Полное наименование: Общество с ограниченной ответственностью «РЕСУРСАВТО68»",
+            "ИНН: 6800020575",
+            "Генеральный директор: Башкиров Яромир Михайлович",
+            "Адрес организации: Тамбовская область, г. Тамбов, ул. Советская, д. 34",
+            "Офис: 5-й этаж, кабинет № 23",
+            "Телефон: +7 (993) 569-23-06",
+            "Электронная почта: resursavto68@gmail.com",
+            "",
+            "БАНКОВСКИЕ РЕКВИЗИТЫ:",
+            "Расчётный счёт: 40702810512010959834",
+            "Банк: Филиал «Корпоративный» ПАО «Совкомбанк», г. Москва",
+            "БИК банка: 044525360",
+            "Корреспондентский счёт: 30101810445250000360",
+            "ИНН банка: 4401116480",
+            "КПП банка: 770343003",
+            "ОГРН банка: 1144400000425"
+        ].join("\n");
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // 1. Год в футере
+            const yearEl = document.getElementById("current-year");
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            // 2. Применение контактов из SITE_CONFIG
+            document.querySelectorAll(".js-phone-link").forEach((el) => {
+                el.href = `tel:${SITE_CONFIG.phoneRaw}`;
+            });
+            document.querySelectorAll(".js-phone-text").forEach((el) => {
+                el.textContent = SITE_CONFIG.phoneDisplay;
+            });
+            document.querySelectorAll(".js-email-link").forEach((el) => {
+                el.href = `mailto:${SITE_CONFIG.email}`;
+            });
+            document.querySelectorAll(".js-email-text").forEach((el) => {
+                el.textContent = SITE_CONFIG.email;
+            });
+
+            // 3. Подстановка логотипа по прямой ссылке из SITE_CONFIG.logoUrl
+            if (SITE_CONFIG.logoUrl && SITE_CONFIG.logoUrl.trim() !== "") {
+                document.querySelectorAll(".js-logo-container").forEach((container) => {
+                    const img = document.createElement("img");
+                    img.src = SITE_CONFIG.logoUrl.trim();
+                    img.alt = "ООО «РЕСУРСАВТО68»";
+                    img.className = "h-10 sm:h-11 w-auto object-contain bg-white rounded-sm px-2 py-1";
+                    img.onload = () => {
+                        container.innerHTML = "";
+                        container.appendChild(img);
+                    };
+                });
+            }
+
+            // 4. Ссылки мессенджеров в контактах
+            const contactTg = document.getElementById("contact-tg-link");
+            const contactWa = document.getElementById("contact-wa-link");
+            const contactMax = document.getElementById("contact-max-link");
+
+            if (contactTg) contactTg.href = SITE_CONFIG.telegramUrl;
+            if (contactWa) contactWa.href = SITE_CONFIG.whatsappUrl;
+            if (contactMax) {
+                if (SITE_CONFIG.maxUrl && SITE_CONFIG.maxUrl.trim() !== "") {
+                    contactMax.href = SITE_CONFIG.maxUrl.trim();
+                    contactMax.target = "_blank";
+                    contactMax.rel = "noopener noreferrer";
+                } else {
+                    contactMax.addEventListener("click", (e) => {
+                        e.preventDefault();
+                        copyToClipboard(SITE_CONFIG.phoneDisplay, "Номер для MAX скопирован");
+                    });
+                }
+            }
+
+            // 5. Интерактив автомобиля в Hero: повторный выезд, моргание фарами, 3D-параллакс
+            const carParallax = document.getElementById("car-parallax");
+            const carStage = document.getElementById("car-stage");
+            const headlightBeam = document.getElementById("headlight-beam-group");
+            const btnReplayCar = document.getElementById("btn-replay-car");
+            const btnFlashLights = document.getElementById("btn-flash-lights");
+
+            function flashHeadlights() {
+                if (!headlightBeam) return;
+                headlightBeam.classList.remove("headlight-flash");
+                void headlightBeam.offsetWidth;
+                headlightBeam.classList.add("headlight-flash");
+                setTimeout(() => headlightBeam.classList.remove("headlight-flash"), 600);
+            }
+
+            function replayCarDrive() {
+                if (!carParallax) return;
+                carParallax.classList.remove("car-animate");
+                void carParallax.offsetWidth;
+                carParallax.classList.add("car-animate");
+            }
+
+            if (carParallax) {
+                carParallax.addEventListener("click", flashHeadlights);
+            }
+            if (btnFlashLights) {
+                btnFlashLights.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    flashHeadlights();
+                });
+            }
+            if (btnReplayCar) {
+                btnReplayCar.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    replayCarDrive();
+                });
+            }
+
+            // Плавный 3D-параллакс сцены на десктопе
+            if (carStage && carParallax && window.matchMedia("(pointer: fine)").matches) {
+                carStage.addEventListener("mousemove", (e) => {
+                    const rect = carStage.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+                    carParallax.style.transform = `rotateY(${x * 6}deg) rotateX(${-y * 4}deg) translateX(${x * 8}px)`;
+                });
+                carStage.addEventListener("mouseleave", () => {
+                    carParallax.style.transform = "rotateY(0deg) rotateX(0deg) translateX(0px)";
+                });
+            }
+
+            // 6. Система Toast-уведомлений
+            function showToast(message) {
+                const container = document.getElementById("toast-container");
+                if (!container) return;
+
+                const toast = document.createElement("div");
+                toast.className = "toast-item pointer-events-auto bg-navy-900 text-white border border-white/15 shadow-lg rounded-md px-4 py-3 flex items-center gap-3 text-sm";
+                toast.innerHTML = `
+                    <span class="w-2 h-2 rounded-full bg-brand-orange shrink-0"></span>
+                    <span class="leading-snug">${message}</span>
+                `;
+                container.appendChild(toast);
+
+                setTimeout(() => {
+                    toast.style.transition = "opacity 0.25s ease, transform 0.25s ease";
+                    toast.style.opacity = "0";
+                    toast.style.transform = "translateY(8px)";
+                    setTimeout(() => toast.remove(), 260);
+                }, 2500);
+            }
+
+            // 7. Надёжное копирование в буфер обмена
+            function copyToClipboard(text, successMsg, highlightEl) {
+                try {
+                    const textarea = document.createElement("textarea");
+                    textarea.value = text;
+                    textarea.setAttribute("readonly", "");
+                    textarea.style.position = "fixed";
+                    textarea.style.top = "-9999px";
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    textarea.setSelectionRange(0, textarea.value.length);
+                    const ok = document.execCommand("copy");
+                    document.body.removeChild(textarea);
+
+                    if (ok) {
+                        showToast(successMsg || "Скопировано в буфер обмена");
+                    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(() => {
+                            showToast(successMsg || "Скопировано в буфер обмена");
+                        });
+                    }
+                    if (highlightEl) {
+                        highlightEl.classList.add("row-copied");
+                        setTimeout(() => highlightEl.classList.remove("row-copied"), 650);
+                    }
+                } catch (err) {
+                    showToast("Не удалось скопировать автоматически");
+                }
+            }
+
+            document.querySelectorAll(".copy-row").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const val = btn.getAttribute("data-copy-value");
+                    const label = btn.getAttribute("data-copy-label");
+                    if (val) copyToClipboard(val, `Скопировано: ${label}`, btn);
+                });
+            });
+
+            const btnCopyAllReq = document.getElementById("btn-copy-all-req");
+            if (btnCopyAllReq) {
+                btnCopyAllReq.addEventListener("click", () => {
+                    copyToClipboard(FULL_REQUISITES_TEXT, "Все реквизиты ООО «РЕСУРСАВТО68» скопированы");
+                });
+            }
+
+            const btnDownloadReq = document.getElementById("btn-download-req");
+            if (btnDownloadReq) {
+                btnDownloadReq.addEventListener("click", () => {
+                    const blob = new Blob([FULL_REQUISITES_TEXT], { type: "text/plain;charset=utf-8" });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement("a");
+                    a.href = url;
+                    a.download = "Rekvizity_OOO_ResursAvto68.txt";
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    showToast("Файл Rekvizity_OOO_ResursAvto68.txt скачан");
+                });
+            }
+
+            // 8. Конструктор заявки (4 вкладки)
+            let activeTab = "spec";
+            const tabButtons = document.querySelectorAll(".req-tab-btn");
+            const tabPanels = document.querySelectorAll(".req-tab-panel");
+            const previewEl = document.getElementById("request-preview");
+            const btnSendTg = document.getElementById("btn-send-tg");
+            const btnSendWa = document.getElementById("btn-send-wa");
+            const btnSendMail = document.getElementById("btn-send-mail");
+            const btnCopyReq = document.getElementById("btn-copy-request");
+
+            function activateTab(tabKey) {
+                activeTab = tabKey;
+                tabButtons.forEach((b) => {
+                    const isActive = b.getAttribute("data-tab") === tabKey;
+                    b.setAttribute("aria-selected", isActive ? "true" : "false");
+                    b.className = isActive
+                        ? "req-tab-btn py-2.5 px-2.5 text-xs font-semibold rounded-sm transition-all bg-navy-900 text-white"
+                        : "req-tab-btn py-2.5 px-2.5 text-xs font-semibold rounded-sm transition-all text-ink-secondary hover:text-navy-900";
+                });
+                tabPanels.forEach((panel) => {
+                    panel.classList.toggle("hidden", panel.id !== `tab-${tabKey}`);
+                });
+                buildRequestMessage();
+            }
+
+            function buildRequestMessage() {
+                let subject = "Запрос с сайта resursavto68.ru";
+                let lines = [];
+
+                if (activeTab === "spec") {
+                    subject = "Запчасти для спецтехники — РесурсАвто68";
+                    const model = document.getElementById("spec-model").value.trim() || "не указана";
+                    const sku = document.getElementById("spec-sku").value.trim() || "не указан";
+                    const comment = document.getElementById("spec-comment").value.trim();
+                    lines = [
+                        "Здравствуйте! Запрос на запчасти для спецтехники:",
+                        `• Техника: ${model}`,
+                        `• Артикул / деталь: ${sku}`
+                    ];
+                    if (comment) lines.push(`• Комментарий: ${comment}`);
+                } else if (activeTab === "agro") {
+                    subject = "Запчасти для сельхозтехники — РесурсАвто68";
+                    const model = document.getElementById("agro-model").value.trim() || "не указана";
+                    const sku = document.getElementById("agro-sku").value.trim() || "не указан";
+                    const comment = document.getElementById("agro-comment").value.trim();
+                    lines = [
+                        "Здравствуйте! Запрос на запчасти для сельхозтехники:",
+                        `• Техника: ${model}`,
+                        `• Артикул / деталь: ${sku}`
+                    ];
+                    if (comment) lines.push(`• Комментарий: ${comment}`);
+                } else if (activeTab === "selection") {
+                    subject = "Подбор автомобиля — РесурсАвто68";
+                    const model = document.getElementById("sel-model").value.trim() || "не указана";
+                    const budget = document.getElementById("sel-budget").value.trim() || "не указан";
+                    const notes = document.getElementById("sel-notes").value.trim();
+                    lines = [
+                        "Здравствуйте! Запрос на подбор автомобиля:",
+                        `• Марка / модель: ${model}`,
+                        `• Бюджет: ${budget}`
+                    ];
+                    if (notes) lines.push(`• Требования: ${notes}`);
+                } else if (activeTab === "buyout") {
+                    subject = "Оценка и выкуп автомобиля — РесурсАвто68";
+                    const model = document.getElementById("buyout-model").value.trim() || "не указана";
+                    const year = document.getElementById("buyout-year").value.trim() || "не указан";
+                    const mileage = document.getElementById("buyout-mileage").value.trim() || "не указан";
+                    const condition = document.getElementById("buyout-condition").value;
+                    lines = [
+                        "Здравствуйте! Запрос на оценку и выкуп авто:",
+                        `• Автомобиль: ${model}`,
+                        `• Год выпуска: ${year}`,
+                        `• Пробег: ${mileage}`,
+                        `• Состояние: ${condition}`
+                    ];
+                }
+
+                const fullText = lines.join("\n");
+                if (previewEl) previewEl.textContent = fullText;
+
+                const encodedText = encodeURIComponent(fullText);
+                const encodedSubject = encodeURIComponent(subject);
+
+                if (btnSendTg) btnSendTg.href = `${SITE_CONFIG.telegramUrl}?text=${encodedText}`;
+                if (btnSendWa) btnSendWa.href = `${SITE_CONFIG.whatsappUrl}?text=${encodedText}`;
+                if (btnSendMail) btnSendMail.href = `mailto:${SITE_CONFIG.email}?subject=${encodedSubject}&body=${encodedText}`;
+
+                return fullText;
+            }
+
+            tabButtons.forEach((btn) => {
+                btn.addEventListener("click", () => activateTab(btn.getAttribute("data-tab")));
+            });
+
+            // Переход из карточек направлений сразу к нужной вкладке
+            document.querySelectorAll(".jump-tab-trigger").forEach((link) => {
+                link.addEventListener("click", () => {
+                    const targetTab = link.getAttribute("data-jump-tab");
+                    if (targetTab) activateTab(targetTab);
+                });
+            });
+
+            document.querySelectorAll(".req-input").forEach((input) => {
+                input.addEventListener("input", buildRequestMessage);
+                input.addEventListener("change", buildRequestMessage);
+            });
+
+            if (btnCopyReq) {
+                btnCopyReq.addEventListener("click", () => {
+                    copyToClipboard(buildRequestMessage(), "Текст заявки скопирован в буфер");
+                });
+            }
+
+            buildRequestMessage();
+
+            // 9. Умная шапка, прогресс скролла и плавающая кнопка «Наверх»
+            const siteHeader = document.getElementById("site-header");
+            const headerInner = document.getElementById("header-inner");
+            const progressBar = document.getElementById("scroll-progress");
+            const floatingTopBtn = document.getElementById("floating-top-btn");
+
+            function onScroll() {
+                const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+                if (progressBar) {
+                    progressBar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+                }
+                if (headerInner && siteHeader) {
+                    if (scrollTop > 28) {
+                        headerInner.classList.remove("h-20");
+                        headerInner.classList.add("h-16");
+                        siteHeader.classList.add("bg-navy-900/95", "shadow-lg");
+                    } else {
+                        headerInner.classList.remove("h-16");
+                        headerInner.classList.add("h-20");
+                        siteHeader.classList.remove("bg-navy-900/95", "shadow-lg");
+                    }
+                }
+                if (floatingTopBtn) {
+                    if (scrollTop > 480) {
+                        floatingTopBtn.classList.remove("opacity-0", "pointer-events-none", "translate-y-3");
+                        floatingTopBtn.classList.add("opacity-100", "pointer-events-auto", "translate-y-0");
+                    } else {
+                        floatingTopBtn.classList.add("opacity-0", "pointer-events-none", "translate-y-3");
+                        floatingTopBtn.classList.remove("opacity-100", "pointer-events-auto", "translate-y-0");
+                    }
+                }
+            }
+
+            window.addEventListener("scroll", onScroll, { passive: true });
+            onScroll();
+
+            // 10. Мобильное меню
+            const burgerBtn = document.getElementById("burger-btn");
+            const mobileMenu = document.getElementById("mobile-menu");
+            const iconOpen = document.getElementById("burger-icon-open");
+            const iconClose = document.getElementById("burger-icon-close");
+            let menuOpen = false;
+
+            function setMenuState(open) {
+                menuOpen = open;
+                if (!mobileMenu || !burgerBtn) return;
+                burgerBtn.setAttribute("aria-expanded", open ? "true" : "false");
+                if (open) {
+                    mobileMenu.classList.remove("translate-x-full", "opacity-0", "pointer-events-none");
+                    mobileMenu.classList.add("translate-x-0", "opacity-100", "pointer-events-auto");
+                    iconOpen.classList.add("hidden");
+                    iconClose.classList.remove("hidden");
+                    document.body.style.overflow = "hidden";
+                } else {
+                    mobileMenu.classList.add("translate-x-full", "opacity-0", "pointer-events-none");
+                    mobileMenu.classList.remove("translate-x-0", "opacity-100", "pointer-events-auto");
+                    iconOpen.classList.remove("hidden");
+                    iconClose.classList.add("hidden");
+                    document.body.style.overflow = "";
+                }
+            }
+
+            if (burgerBtn) burgerBtn.addEventListener("click", () => setMenuState(!menuOpen));
+            document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+                link.addEventListener("click", () => setMenuState(false));
+            });
+
+            // 11. Scroll-Reveal анимации секций
+            const revealElements = document.querySelectorAll(".reveal");
+            if ("IntersectionObserver" in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("is-visible");
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+                revealElements.forEach((el) => observer.observe(el));
+            } else {
+                revealElements.forEach((el) => el.classList.add("is-visible"));
+            }
+        });
+    </script>
+</body>
+</html>
+```
