@@ -337,28 +337,30 @@
             transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
         }
     </style>
-    <style>
-  :is(header, nav) {
-    height: auto !important;
-  }
-  :is(header, nav, footer) :is(a, div, span):has(> img) {
-    background: transparent !important;
-    padding: 0 !important;
-    border: none !important;
-    box-shadow: none !important;
-    width: auto !important;
-    height: auto !important;
-    overflow: visible !important;
-  }
-  :is(header, nav, footer) img {
-    background: transparent !important;
-    padding: 0 !important;
-    height: 64px !important;
-    width: auto !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: contain !important;
-    border-radius: 6px;
+   <style>
+  @media (min-width: 769px) {
+    :is(header, nav) {
+      height: auto !important;
+    }
+    :is(header, nav, footer) :is(a, div, span):has(> img) {
+      background: transparent !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      width: auto !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+    :is(header, nav, footer) img {
+      background: transparent !important;
+      padding: 0 !important;
+      height: 64px !important;
+      width: auto !important;
+      max-width: none !important;
+      max-height: none !important;
+      object-fit: contain !important;
+      border-radius: 6px;
+    }
   }
 </style>
 </head>
@@ -1406,7 +1408,7 @@
          * =====================================================================
          */
         const SITE_CONFIG = {
-            logoUrl: "logo.png",
+            logoUrl: window.innerWidth > 768 ? "logo.png" : "logo.png",
             phoneDisplay: "+7 (993) 569-23-06",
             phoneRaw: "+79935692306",
             email: "resursavto68@gmail.com",
