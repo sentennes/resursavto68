@@ -848,40 +848,40 @@
             </div>
         </section>
         <!-- ===================================================================== -->
-        <!-- 4.5. ВЕРТИКАЛЬНЫЙ ВИДЕОБЛОК (ФОРМАТ REELS) НА ГЛАВНОЙ                -->
+        <!-- 4.5. ФОНОВЫЙ ВИДЕОБЛОК (16:9) НА ГЛАВНОЙ                               -->
         <!-- ===================================================================== -->
         <section id="showcase-video" class="py-16 sm:py-20 bg-navy-950 text-white border-b border-white/10">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8 reveal">
                     <div>
                         <div class="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-brand-orange mb-2">
-                            ФОРМАТ 9:16 // КОРОТКИЙ РОЛИК
+                            ВИДЕОПРЕЗЕНТАЦИЯ // КАК МЫ РАБОТАЕМ
                         </div>
                         <h2 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tightDisplay text-white">
                             РесурсАвто68 в деле
                         </h2>
                     </div>
                     <p class="text-sm text-slate-300 max-w-md">
-                        Короткий обзор по запчастям для спецтехники и сельхозтехники, подбору и работе с автомобилями.
+                        Запчасти для сельхозтехники и спецтехники, подбор автомобилей и быстрая связь по всей РФ.
                     </p>
                 </div>
 
-                <!-- Центрированная вертикальная рамка плеера -->
-                <div class="max-w-[360px] sm:max-w-[400px] mx-auto bg-navy-900 border border-white/15 rounded-md p-3 sm:p-4 reveal">
-                    <div class="relative overflow-hidden rounded-md bg-black aspect-[9/16]">
+                <div class="bg-navy-900 border border-white/15 rounded-md p-2 sm:p-4 reveal">
+                    <div class="relative overflow-hidden rounded-md bg-navy-950 aspect-video">
                         <video
-                            controls
-                            preload="metadata"
+                            autoplay
+                            muted
+                            loop
                             playsinline
-                            class="w-full h-full object-cover"
+                            preload="auto"
+                            class="w-full h-full object-contain"
                         >
                             <source src="video.mp4" type="video/mp4">
-                            Ваш браузер не поддерживает воспроизведение видео.
                         </video>
                     </div>
-                    <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
-                        <span>ООО «РЕСУРСАВТО68»</span>
-                        <a href="#request" class="text-brand-orange hover:underline">Оставить заявку →</a>
+                    <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-slate-400">
+                        <span>СЕЛЬХОЗТЕХНИКА · СПЕЦТЕХНИКА · ПОДБОР АВТО</span>
+                        <a href="#request" class="text-brand-orange hover:underline">Перейти к заявке →</a>
                     </div>
                 </div>
             </div>
